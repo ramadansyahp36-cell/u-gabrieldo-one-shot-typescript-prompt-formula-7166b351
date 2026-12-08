@@ -56,6 +56,8 @@ def check(text: str) -> None:
         raise SystemExit("gate: control character")
     if "\n" in text:
         raise SystemExit("gate: must be a single block of text")
+    if "  " in text:
+        raise SystemExit("gate: double space (economy: every word earns its place)")
     for token in REQUIRED:
         if token not in text:
             raise SystemExit(f"on-task guard: missing {token!r}")
